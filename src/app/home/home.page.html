@@ -1,20 +1,67 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
+<ion-header>
+   <ion-toolbar>
+     <ion-title>Ubicación</ion-title>
+   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+   <ion-button expand="block" (click)="obtenerUbicacion()">
+     Obtener Ubicación
+   </ion-button>
+    
+   <ion-button expand="block" (click)="obtenerInfo()">
+     Obtener info
+   </ion-button>
+
+   <!-- Mostrar coordenadas cuando existan -->
+   <div *ngIf="latitude !== null && longitude !== null" style="margin-top: 16px;">
+     <p><strong>Latitud:</strong> {{ latitude }}</p>
+     <p><strong>Longitud:</strong> {{ longitude }}</p>
+   </div>
+   
+   <div style="margin-top: 16px;">
+     <ion-input #inputText placeholder="Escribe algo aquí"></ion-input>
+     <ion-button (click)="writeClipBoard(inputText.value)">Copiar</ion-button>
+     <ion-button (click)="checkClipBoard()">Ver Portapapeles</ion-button>
+   </div>
+
+
+   <ion-item>
+      <ion-label position="floating">Nombre del Archivo (ej: miarchivo.txt)</ion-label>
+      <ion-input [(ngModel)]="nombreArchivo" type="text"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Contenido del Archivo</ion-label>
+      <ion-textarea [(ngModel)]="contenidoArchivo" rows="4"></ion-textarea>
+    </ion-item>
+
+   <ion-button expand="block" (click)="writeFile()">
+      <ion-icon name="create-outline" slot="start"></ion-icon>
+      Escribir Archivo
+    </ion-button>
+
+    <ion-button expand="block" (click)="readFile()" color="secondary">
+      <ion-icon name="document-text-outline" slot="start"></ion-icon>
+      Leer Archivo
+    </ion-button>
+
+    <ion-button expand="block" (click)="readPath()" color="tertiary">
+      <ion-icon name="information-circle-outline" slot="start"></ion-icon>
+      Info del Archivo
+    </ion-button>
+
+    <ion-button expand="block" (click)="deleteFile()" color="warning">
+      <ion-icon name="trash-outline" slot="start"></ion-icon>
+      Eliminar Archivo
+    </ion-button>
+
+     <ion-item *ngIf="contenidoLeido">
+      <ion-label>
+        <h3>Resultado:</h3>
+        <p style="white-space: pre-wrap;">{{ contenidoLeido }}</p>
+      </ion-label>
+    </ion-item>
+
 </ion-content>
